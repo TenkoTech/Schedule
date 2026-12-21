@@ -1,0 +1,74 @@
+{
+  "id": "tenko.workspace.schedule",
+  "name": "Schedule",
+  "version": "0.20.0",
+  "description": "Arrange the schedule editor and its controls.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "workspace": {
+      "widget": "view",
+      "surface": "schedule",
+      "sources": [
+        "tasks",
+        "metadata"
+      ]
+    },
+    "widgets": [
+      {
+        "id": "view",
+        "label": "Schedule",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ],
+        "size": {
+          "width": 670,
+          "height": 500
+        }
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "editor-view",
+          "type": "select",
+          "label": "Schedule layout",
+          "description": "Standard is Tenko's own Schedule. Planning shows Detailed first with Priority, Due date and Tags, Move to Section first and no Calendar. Your chosen view and columns stay until you change the layout. A personal copy can reorder parts and choose columns.",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "planning",
+              "label": "Planning"
+            }
+          ]
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "schedule",
+      "description": "Review the upcoming schedule, overdue tasks and unscheduled work in the schedule planner.",
+      "keywords": [
+        "schedule",
+        "schedule planner",
+        "upcoming tasks",
+        "overdue tasks",
+        "daily agenda",
+        "scheduled work"
+      ],
+      "domains": [
+        "tasks",
+        "navigation"
+      ]
+    }
+  }
+}
