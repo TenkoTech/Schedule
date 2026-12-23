@@ -1,9 +1,26 @@
 {
   "id": "tenko.workspace.schedule",
   "name": "Schedule",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "description": "Arrange the schedule editor and its controls.",
   "runtime": "wasm",
+  "activation": {
+    "commands": [
+      "view.open"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "vault",
+      "tasks"
+    ],
+    "optional": [
+      "metadata",
+      "undo",
+      "sync"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},
